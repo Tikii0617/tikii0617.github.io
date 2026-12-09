@@ -700,3 +700,249 @@ mark {
     transform: none;
   }
 }
+
+/*=============== EXPERIENCE ===============*/
+.xp {
+  padding: 2rem 0 1rem;
+}
+
+.xp__head,
+.skills__head,
+.cred__head {
+  margin-bottom: 2.25rem;
+}
+
+.xp__title,
+.skills__title,
+.cred__title {
+  font-family: var(--display-font);
+  font-weight: 800;
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  text-transform: uppercase;
+  line-height: .95;
+  margin: .9rem 0 .6rem;
+}
+
+.xp__sub,
+.skills__sub {
+  color: var(--text-light);
+  font-size: .85rem;
+  max-width: 58ch;
+}
+
+.xp__item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--hairline);
+}
+
+@media screen and (min-width: 860px) {
+  .xp__item {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 13fr);
+    gap: 3rem;
+  }
+}
+
+.xp__company {
+  font-family: var(--display-font);
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: .55rem;
+}
+
+.xp__meta {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text-light);
+  line-height: 1.9;
+}
+
+.xp__role {
+  font-size: .74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--accent);
+  margin-bottom: .9rem;
+}
+
+.xp__list {
+  list-style: none;
+  display: grid;
+  gap: .7rem;
+}
+
+.xp__list li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: .9rem;
+  line-height: 1.75;
+}
+
+.xp__list li::before {
+  content: '+';
+  position: absolute;
+  left: 0;
+  top: .05em;
+  color: var(--ink);
+  background: var(--neon);
+  width: 1.05rem;
+  height: 1.05rem;
+  display: grid;
+  place-items: center;
+  font-size: .85rem;
+  font-weight: 600;
+  border-radius: 1px;
+}
+
+/*=============== SKILLS ===============*/
+.skills {
+  padding: 3rem 0 1rem;
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+@media screen and (min-width: 820px) {
+  .skills__grid { grid-template-columns: repeat(3, 1fr); }
+  .skills__group { padding-right: 2rem; }
+}
+
+.skills__group {
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.skills__label {
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin-bottom: .9rem;
+}
+
+.skills__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .9rem;
+  font-size: .82rem;
+  color: var(--text-light);
+}
+
+.skills__list li::after {
+  content: '\00B7';
+  margin-left: .9rem;
+  color: var(--hairline);
+}
+
+.skills__list li:last-child::after { content: none; }
+
+/*=============== CREDENTIALS ===============*/
+.cred {
+  padding: 3rem 0 4rem;
+}
+
+.cred__cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media screen and (min-width: 820px) {
+  .cred__cols { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 4rem; }
+}
+
+.cred__label {
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin-bottom: .4rem;
+}
+
+.cred__item {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.cred__school {
+  font-weight: 600;
+  font-size: .88rem;
+  margin-bottom: .2rem;
+}
+
+.cred__degree {
+  font-size: .82rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.cred__when {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text-light);
+  margin-top: .3rem;
+}
+
+.cred__cert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .6rem;
+  padding: .75rem 0;
+  border-top: 1px solid var(--hairline-soft);
+  font-size: .82rem;
+}
+
+.cred__cert-name { font-weight: 600; }
+
+.cred__cert-by {
+  color: var(--text-light);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.cred__cert-year {
+  margin-left: auto;
+  color: var(--text-light);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/*=============== NAV OVERFLOW ===============*/
+@media screen and (max-width: 620px) {
+  .nav__links { gap: 1.1rem; }
+  .nav__links a[href="#dataviz"],
+  .nav__links a[href="#skills"] { display: none; }
+}
+
+/*=============== REVEAL (new sections) ===============*/
+@media (prefers-reduced-motion: no-preference) {
+  .js .xp__item,
+  .js .skills__group,
+  .js .cred__block {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+
+  .js .xp__item.in,
+  .js .skills__group.in,
+  .js .cred__block.in {
+    opacity: 1;
+    transform: none;
+  }
+}
