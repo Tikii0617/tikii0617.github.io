@@ -1,26 +1,28 @@
 /*=============== GOOGLE FONTS ===============*/
-@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap');
 
 /*=============== VARIABLES ===============*/
 :root {
   --header-height: 3.5rem;
 
-  --bg: #F3F5F0;
-  --text: #10160F;
-  --text-light: #626B5E;
-  --hairline: rgba(16, 22, 15, 0.18);
-  --hairline-soft: rgba(16, 22, 15, 0.10);
+  --bg: #F7F5EF;
+  --bg-tint: #EFEDE4;
+  --text: #1A2420;
+  --text-light: #5F6B63;
+  --hairline: rgba(26, 36, 32, 0.16);
+  --hairline-soft: rgba(26, 36, 32, 0.09);
 
-  /* neon does surfaces, deep green does small text on light grounds */
-  --neon: #39FF14;
-  --accent: #2C6B25;
-  --mark-bg: #39FF14;
+  /* deep forest green is the brand colour; sage is the quiet highlight */
+  --accent: #2F6B4F;
+  --accent-deep: #1F4A37;
+  --mark-bg: #D8E9D7;
+  --on-ink: #BFD9C4;
 
-  --ink: #0C120A;
-  --ink-text: #EDF3E6;
+  --ink: #16241E;
+  --ink-text: #EDF0E8;
 
-  --display-font: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-  --mono-font: 'IBM Plex Mono', 'Courier New', monospace;
+  --display-font: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --mono-font: 'Inter', -apple-system, system-ui, sans-serif;
 
   --max-width: 1120px;
 
@@ -39,8 +41,9 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--mono-font);
-  font-size: .95rem;
-  line-height: 1.75;
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: -0.003em;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -59,9 +62,9 @@ a { color: inherit; text-decoration: none; }
 
 mark {
   background: linear-gradient(100deg,
-    rgba(57, 255, 20, 0) 0%, var(--neon) 2.5%,
-    var(--neon) 97.5%, rgba(57, 255, 20, 0) 100%);
-  color: var(--ink);
+    rgba(216, 233, 215, 0) 0%, var(--mark-bg) 2.5%,
+    var(--mark-bg) 97.5%, rgba(216, 233, 215, 0) 100%);
+  color: var(--accent-deep);
   font-weight: 500;
   padding: .1em .4em;
   box-decoration-break: clone;
@@ -114,10 +117,9 @@ mark {
 
 .nav__logo {
   font-family: var(--display-font);
-  font-weight: 800;
+  font-weight: 500;
   font-size: 1.35rem;
-  text-transform: uppercase;
-  letter-spacing: .01em;
+  letter-spacing: -0.015em;
 }
 
 .nav__links {
@@ -164,11 +166,10 @@ mark {
 
 .hero__name {
   font-family: var(--display-font);
-  font-weight: 800;
-  font-size: clamp(4.2rem, 15.5vw, 11.5rem);
-  line-height: .82;
-  letter-spacing: .005em;
-  text-transform: uppercase;
+  font-weight: 500;
+  font-size: clamp(3.4rem, 11vw, 8rem);
+  line-height: .95;
+  letter-spacing: -0.015em;
 }
 
 .hero__row {
@@ -239,8 +240,8 @@ mark {
 }
 
 .hero__cta:hover {
-  background: var(--neon);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--bg);
 }
 
 /*=============== CONTEXT CHIPS ===============*/
@@ -297,9 +298,9 @@ mark {
   display: inline-flex;
   align-items: center;
   font-family: var(--display-font);
-  font-weight: 800;
-  font-size: clamp(1.7rem, 4.5vw, 3rem);
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-size: clamp(1.5rem, 3.8vw, 2.5rem);
   white-space: nowrap;
   padding: 0 1.4rem;
 }
@@ -307,12 +308,13 @@ mark {
 .marquee__track span::after {
   content: '\25CF';
   margin-left: 1.4rem;
-  color: var(--neon);
+  color: var(--on-ink);
   font-size: .75rem;
 }
 
 .marquee__track span:nth-child(even) {
-  color: var(--neon);
+  color: var(--on-ink);
+  font-style: italic;
 }
 
 @keyframes marquee {
@@ -361,10 +363,10 @@ mark {
 
 .case__title {
   font-family: var(--display-font);
-  font-weight: 800;
-  font-size: clamp(2rem, 4.6vw, 3.2rem);
-  line-height: .95;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: 1.08;
   text-wrap: balance;
   margin-bottom: 1.1rem;
 }
@@ -428,16 +430,18 @@ mark {
   place-items: center;
   font-size: .9rem;
   font-weight: 600;
-  color: var(--ink);
-  background: var(--neon);
-  border-radius: 1px;
-  transition: transform .25s ease;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  transition: transform .25s ease, background .25s ease, color .25s ease;
 }
 
 .detail__summary:hover { color: var(--accent); }
 
 .detail__item[open] .detail__summary::before {
   transform: rotate(45deg);
+  background: var(--accent);
+  color: var(--bg);
 }
 
 .detail__body {
@@ -484,11 +488,11 @@ mark {
 
 .statgrid__num {
   font-family: var(--display-font);
-  font-weight: 800;
-  font-size: clamp(2.6rem, 5.5vw, 3.8rem);
-  line-height: .9;
-  color: var(--neon);
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  line-height: 1;
+  color: var(--on-ink);
 }
 
 .statgrid__num--word {
@@ -520,7 +524,7 @@ mark {
 }
 
 .pipeline .p-box { fill: var(--bg); stroke: var(--hairline); }
-.pipeline .p-box--hot { fill: var(--neon); stroke: var(--ink); }
+.pipeline .p-box--hot { fill: var(--mark-bg); stroke: var(--accent); }
 .pipeline .p-label { fill: var(--text); font-family: var(--mono-font); font-size: 11.5px; font-weight: 600; }
 .pipeline .p-sub { fill: var(--text-light); font-family: var(--mono-font); font-size: 9px; }
 .pipeline .p-sub--on { fill: #24401C; }
@@ -537,10 +541,10 @@ mark {
 
 .viz__title {
   font-family: var(--display-font);
-  font-weight: 800;
-  font-size: clamp(2rem, 4.6vw, 3.2rem);
-  text-transform: uppercase;
-  line-height: .95;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: 1.08;
   margin: .9rem 0 .6rem;
 }
 
@@ -622,10 +626,10 @@ mark {
 
 .contact__title {
   font-family: var(--display-font);
-  font-weight: 800;
-  font-size: clamp(3rem, 10vw, 7rem);
-  text-transform: uppercase;
-  line-height: .88;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  line-height: 1;
   margin: 1.2rem 0 1.2rem;
 }
 
@@ -659,8 +663,8 @@ mark {
 }
 
 .contact__link--primary {
-  background: var(--neon);
-  border-color: var(--neon);
+  background: var(--on-ink);
+  border-color: var(--on-ink);
   color: var(--ink);
 }
 
@@ -670,8 +674,8 @@ mark {
 }
 
 .contact__title em {
-  font-style: normal;
-  color: var(--neon);
+  font-style: italic;
+  color: var(--on-ink);
 }
 
 .footer {
@@ -716,10 +720,10 @@ mark {
 .skills__title,
 .cred__title {
   font-family: var(--display-font);
-  font-weight: 800;
-  font-size: clamp(2rem, 4.6vw, 3.2rem);
-  text-transform: uppercase;
-  line-height: .95;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: 1.08;
   margin: .9rem 0 .6rem;
 }
 
@@ -747,9 +751,9 @@ mark {
 
 .xp__company {
   font-family: var(--display-font);
-  font-weight: 800;
+  font-weight: 500;
+  letter-spacing: -0.015em;
   font-size: 1.5rem;
-  text-transform: uppercase;
   line-height: 1;
   margin-bottom: .55rem;
 }
@@ -789,15 +793,13 @@ mark {
   position: absolute;
   left: 0;
   top: .05em;
-  color: var(--ink);
-  background: var(--neon);
+  color: var(--accent);
   width: 1.05rem;
   height: 1.05rem;
   display: grid;
   place-items: center;
-  font-size: .85rem;
-  font-weight: 600;
-  border-radius: 1px;
+  font-size: .9rem;
+  font-weight: 500;
 }
 
 /*=============== SKILLS ===============*/
