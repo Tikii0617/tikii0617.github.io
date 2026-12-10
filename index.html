@@ -34,6 +34,8 @@
                 </div>
             </div>
 
+            <p class="hero__tagline">Retail media and marketplace growth, with Chinese-speaking seller management</p>
+
             <div class="hero__row">
                 <div class="hero__bio">
                     <p>
@@ -48,9 +50,9 @@
                 <div class="hero__aside">
                     <p class="hero__aside-label">Focus</p>
                     <p class="hero__aside-text">
-                        Account management<br>
-                        Seller &amp; partner success<br>
-                        Business development<br>
+                        Retail media &amp; advertiser activation<br>
+                        Chinese-speaking seller management<br>
+                        Cross-border marketplace growth<br>
                         AI-assisted workflows
                     </p>
                     <a href="#contact" class="hero__cta">Get in touch</a>
@@ -101,7 +103,7 @@
                         <mark>grew fulfilled units 32% year on year while the segment declined 12%</mark>.
                     </p>
                     <div class="detail">
-                        <details class="detail__item">
+                        <details class="detail__item" open>
                             <summary class="detail__summary">Retail media activation</summary>
                             <div class="detail__body">
                                 <p>
@@ -354,8 +356,9 @@
                     <p class="xp__meta">
                         Account Manager Assistant<br>
                         Paris, France<br>
-                        Mar 2026 &ndash; Aug 2026
+                        Feb 2026 &ndash; Aug 2026
                     </p>
+                    <a class="xp__link" href="#work">See the case <span aria-hidden="true">&#8599;</span></a>
                 </div>
                 <div>
                     <p class="xp__role">Retail media &amp; cross-border seller management</p>
@@ -375,14 +378,16 @@
                     <p class="xp__meta">
                         Growth Strategy<br>
                         Remote<br>
-                        Nov 2025 &ndash; Mar 2026
+                        Sep 2025 &ndash; Feb 2026
                     </p>
+                    <a class="xp__link" href="#work">See the case <span aria-hidden="true">&#8599;</span></a>
                 </div>
                 <div>
                     <p class="xp__role">Outbound strategy &amp; CRM automation</p>
                     <ul class="xp__list">
-                        <li>Generated 60+ B2B meetings through targeted prospecting, lead segmentation and conversion analysis.</li>
-                        <li>Built lead scoring and CRM automation workflows with Clay, Apollo and Python, reducing manual processing time by 70% across 600+ records.</li>
+                        <li>Ran customer discovery for an early-stage AI SaaS product, identifying pain points across sales personas to inform product positioning and go to market strategy.</li>
+                        <li>Contributed to 60+ booked B2B meetings through data-driven outreach campaigns, A/B testing and personalised messaging across multiple acquisition channels.</li>
+                        <li>Automated lead enrichment and CRM workflows with Clay, Apollo and Python, reducing manual processing time by 70% across 600+ records.</li>
                     </ul>
                 </div>
             </article>
@@ -395,12 +400,14 @@
                         Paris, France<br>
                         Mar 2025 &ndash; Jul 2025
                     </p>
+                    <a class="xp__link" href="#work">See the case <span aria-hidden="true">&#8599;</span></a>
                 </div>
                 <div>
                     <p class="xp__role">Business intelligence &amp; process automation</p>
                     <ul class="xp__list">
                         <li>Developed KPI dashboards in Tableau and Looker Studio to monitor operational performance and support management decisions.</li>
                         <li>Automated weekly attendance reporting with Python, cutting processing time from 45 minutes to 5.</li>
+                        <li>Standardised operational workflows and trained non-technical colleagues, improving adoption of the reporting and automation tools.</li>
                     </ul>
                 </div>
             </article>
@@ -417,7 +424,8 @@
                 <div>
                     <p class="xp__role">Dashboard development &amp; reporting</p>
                     <ul class="xp__list">
-                        <li>Built 30+ interactive Tableau dashboards, identifying operational trends and delivering actionable business insights.</li>
+                        <li>Built 30+ interactive Tableau dashboards to track performance trends and identify anomalies in operational data.</li>
+                        <li>Translated complex datasets into actionable business insights, delivering evidence-based recommendations to support strategic decisions.</li>
                     </ul>
                 </div>
             </article>
@@ -438,8 +446,10 @@
                         <li>Advertiser activation</li>
                         <li>Campaign performance analysis</li>
                         <li>ACoS</li>
-                        <li>Budget advisory</li>
+                        <li>ROI estimation</li>
+                        <li>Advertising budget advisory</li>
                         <li>Seller enablement</li>
+                        <li>Account management</li>
                         <li>Commercial negotiation</li>
                     </ul>
                 </div>
@@ -448,7 +458,7 @@
                     <ul class="skills__list">
                         <li>Excel</li>
                         <li>SQL</li>
-                        <li>Python</li>
+                        <li>Python (Pandas)</li>
                         <li>Tableau</li>
                         <li>Looker Studio</li>
                         <li>HubSpot</li>
@@ -528,7 +538,8 @@
                     <p class="cred__label">Education</p>
                     <div class="cred__item">
                         <p class="cred__school">Universit&eacute; Paris Cit&eacute;</p>
-                        <p class="cred__degree">M.Sc. Interdisciplinary Approaches to Research and Education, Planetary Health</p>
+                        <p class="cred__degree">MSc Interdisciplinary Approaches to Research and Education</p>
+                        <p class="cred__course">Social entrepreneurship, project management, coding &amp; data analysis, artificial intelligence</p>
                         <p class="cred__when">Paris, France &middot; 2024&ndash;2026</p>
                     </div>
                     <div class="cred__item">
@@ -586,6 +597,8 @@
         </div>
     </section>
 
+    <a class="to-top" href="#hero" aria-label="Back to top"><span aria-hidden="true">&#8593;</span></a>
+
     <footer class="footer">
         <div class="container">
             © 2026 Dekyi De
@@ -608,6 +621,33 @@
             reveal.forEach((el) => io.observe(el));
         } else {
             reveal.forEach((el) => el.classList.add('in'));
+        }
+
+        /* highlight the section you are reading in the nav */
+        const navLinks = [...document.querySelectorAll('.nav__links a')];
+        const targets = navLinks
+            .map((a) => document.querySelector(a.getAttribute('href')))
+            .filter(Boolean);
+
+        if (targets.length && window.IntersectionObserver) {
+            const spy = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    navLinks.forEach((a) => {
+                        a.classList.toggle('is-current', a.getAttribute('href') === '#' + entry.target.id);
+                    });
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            targets.forEach((t) => spy.observe(t));
+        }
+
+        /* reveal the back-to-top control once the hero is behind you */
+        const toTop = document.querySelector('.to-top');
+        const hero = document.querySelector('#hero');
+        if (toTop && hero && window.IntersectionObserver) {
+            new IntersectionObserver(([e]) => {
+                toTop.classList.toggle('is-visible', !e.isIntersecting);
+            }, { threshold: 0 }).observe(hero);
         }
     </script>
 
