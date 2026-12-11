@@ -1252,6 +1252,10 @@ html { overflow-x: clip; }
     height: 2.9rem;
   }
 
+  .nav__logo {
+    padding: .5rem 0;
+  }
+
   /* the pipeline svg shrank its labels to 8.5px; keep it legible and swipeable */
   .pipeline {
     overflow-x: auto;
@@ -1302,8 +1306,9 @@ html { overflow-x: clip; }
   }
 }
 
-/* very small phones: the logo plus three links overran 320px */
-@media screen and (max-width: 400px) {
+/* very small phones only: the logo plus three links overran 320px.
+   375px fits at the normal size, so keep this below that. */
+@media screen and (max-width: 360px) {
   .container { padding: 0 1.1rem; }
   .nav__logo { font-size: 1.15rem; }
   .nav__links { gap: .95rem; }
