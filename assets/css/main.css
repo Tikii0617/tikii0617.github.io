@@ -1194,3 +1194,118 @@ mark {
   .hero__eyebrow::after { display: none; }
   .hero { padding-top: calc(var(--header-height) + 4rem); }
 }
+
+/*=============== MOBILE FIXES ===============*/
+
+/* the rotated, scaled marquee pushed the page 4px wider than the screen */
+html { overflow-x: clip; }
+
+@media screen and (max-width: 620px) {
+  /* 11.2px labels were below comfortable reading size on a phone */
+  .eyebrow,
+  .nav__links,
+  .xp__meta,
+  .xp__role,
+  .skills__label,
+  .cred__label,
+  .about__facts dt,
+  .about__chips,
+  .case__tools,
+  .cred__when,
+  .detail__summary {
+    font-size: .8rem;
+  }
+
+  .cred__cert-by,
+  .cred__cert-year,
+  .xp__link { font-size: .78rem; }
+
+  /* tap targets: nav links were 22px tall, chips 21px */
+  .nav__links { gap: 1.25rem; }
+
+  .nav__links a {
+    padding-top: .7rem;
+    padding-bottom: .7rem;
+  }
+
+  .nav__links a::after { bottom: .6rem; }
+
+  .xp__link {
+    padding: .55rem 0;
+    margin-top: .5rem;
+  }
+
+  .about__chips { gap: .25rem 1.5rem; }
+
+  .about__chips .context__chip {
+    padding-top: .45rem;
+    padding-bottom: .45rem;
+  }
+
+  .detail__summary {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .icon-link {
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+
+  /* the pipeline svg shrank its labels to 8.5px; keep it legible and swipeable */
+  .pipeline {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 1rem;
+  }
+
+  .pipeline svg { min-width: 480px; }
+
+  /* portrait filled almost the whole screen width */
+  .about__portrait { max-width: 260px; }
+}
+
+/* grid items default to min-width:auto, so the wide pipeline svg stretched
+   the whole case grid instead of scrolling inside its own box */
+.case__visual,
+.case__body,
+.xp__item > div {
+  min-width: 0;
+}
+
+@media screen and (max-width: 620px) {
+  .footer { font-size: .76rem; }
+  .viz__card-sub { font-size: .78rem; }
+  .statgrid__label { font-size: .78rem; }
+  .cred__course { font-size: .8rem; }
+}
+
+@media screen and (max-width: 620px) {
+  /* base rule is .viz__card-name span.viz__card-sub, so match its specificity */
+  .viz__card-name span.viz__card-sub { font-size: .8rem; }
+  .footer { font-size: .8rem; }
+}
+
+@media screen and (max-width: 620px) {
+  /* hint that the diagram pans sideways */
+  .case__visual:has(.pipeline) { position: relative; }
+
+  .case__visual:has(.pipeline)::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    bottom: 1px;
+    width: 2.5rem;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(247, 245, 239, 0), var(--bg));
+  }
+}
+
+/* very small phones: the logo plus three links overran 320px */
+@media screen and (max-width: 400px) {
+  .container { padding: 0 1.1rem; }
+  .nav__logo { font-size: 1.15rem; }
+  .nav__links { gap: .95rem; }
+  .nav__links a { font-size: .74rem; letter-spacing: .07em; }
+}
