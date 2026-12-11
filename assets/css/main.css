@@ -289,7 +289,7 @@ mark {
   .case {
     grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
     gap: 4.5rem;
-    align-items: center;
+    align-items: start;
   }
 
   .case--flip {
@@ -298,6 +298,14 @@ mark {
 
   .case--flip .case__body { order: 2; }
   .case--flip .case__visual { order: 1; }
+
+  /* the visual column was centred against a much taller text column, so
+     opening the detail rows left the top half of the page empty. Pin it
+     to the top and let it ride along while the case is read. */
+  .case__visual {
+    position: sticky;
+    top: calc(var(--header-height) + 2.5rem);
+  }
 }
 
 .case__eyebrow {
