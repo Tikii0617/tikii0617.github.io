@@ -757,8 +757,7 @@ mark {
 }
 
 @media screen and (min-width: 820px) {
-  .skills__grid { grid-template-columns: repeat(3, 1fr); }
-  .skills__group { padding-right: 2rem; }
+  .skills__grid { grid-template-columns: repeat(3, 1fr); column-gap: 2.5rem; }
 }
 
 .skills__group {
@@ -779,18 +778,24 @@ mark {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem .9rem;
-  font-size: .82rem;
-  color: var(--text-light);
+  gap: .45rem;
 }
 
-.skills__list li::after {
-  content: '\00B7';
-  margin-left: .9rem;
-  color: var(--hairline);
+.skills__list li {
+  font-size: .78rem;
+  line-height: 1.3;
+  color: var(--text);
+  background: var(--bg-tint);
+  border: 1px solid var(--hairline-soft);
+  border-radius: 2px;
+  padding: .42rem .7rem;
+  transition: border-color .2s ease, background .2s ease;
 }
 
-.skills__list li:last-child::after { content: none; }
+.skills__list li:hover {
+  border-color: var(--accent);
+  background: var(--mark-bg);
+}
 
 /*=============== CREDENTIALS ===============*/
 .cred {
