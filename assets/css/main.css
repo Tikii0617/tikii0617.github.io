@@ -1339,3 +1339,21 @@ html { overflow-x: clip; }
 .replay strong { font:500 3rem/1 var(--display-font); vertical-align:middle }
 #basis { min-height:5em; line-height:1.55 }
 @media(max-width:540px){.hero__actions{flex-wrap:wrap}.case__visual,.case__body{min-width:0}.replay select{font-size:1rem}}
+
+/* Growth scenario */
+.funnel label { display:flex;justify-content:space-between;gap:.6rem;margin-top:1.1rem }
+.funnel output { color:var(--accent-deep);font-weight:600;font-variant-numeric:tabular-nums }
+.funnel input[type=range] { display:block;width:100%;height:2rem;accent-color:var(--accent);cursor:pointer;margin:0 }
+.funnel .study-link { border:0;background:none;cursor:pointer;font-family:inherit;font-size:.9rem }
+.funnel .yield { margin-top:1rem;font-variant-numeric:tabular-nums }
+.funnel small { margin-top:.5rem }
+.runway { height:6px;border-radius:4px;background:var(--hairline);overflow:hidden;margin-top:1rem }
+.runway span { display:block;height:100%;width:66.667%;background:var(--accent) }
+#advice { min-height:4.8em;font-size:.94rem;line-height:1.6 }
+@media (max-height:820px) { .case .case__visual:has(.funnel) {position:static} }
+@media(max-width:600px){
+  .case .case__eyebrow { display:block;white-space:normal;line-height:1.65;overflow-wrap:anywhere }
+  .case .case__eyebrow::after { display:none }
+  .case .case__text mark { white-space:normal }
+  .case__text,.detail__summary { overflow-wrap:anywhere }
+}
