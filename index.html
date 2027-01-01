@@ -38,6 +38,7 @@
             <div class="hero__actions">
                 <a href="#outbound" class="btn btn--solid">Model a growth funnel</a>
                 <a href="#seller-scout" class="btn btn--ghost">Try Seller Scout</a>
+                <a href="#retail" class="btn btn--ghost">Calculate ad ROI</a>
             </div>
 
             <div class="hero__social">
@@ -145,8 +146,7 @@
                             <div class="detail__body"><p>I used sales volume, advertising activity and growth potential to prioritize weekly calls. I also built a scoring model the account team adopted. At ManoMano’s AI Agents Hackathon, a separate bestseller tracker covering 32 Amazon.fr categories was shortlisted.</p></div>
                         </details>
                     </div>
-                </div>
-                <div class="case__visual">
+                    <p class="eyebrow results-label">ManoMano · Portfolio results</p>
                     <div class="statgrid">
                         <div class="statgrid__cell">
                             <div class="statgrid__num">46</div>
@@ -165,6 +165,40 @@
                             <div class="statgrid__label">first-time advertisers activated</div>
                         </div>
                     </div>
+                </div>
+            <div class="case__visual">
+                    <form id="retail" class="replay roi" aria-labelledby="roi-title">
+                        <p class="eyebrow">Retail media · Simulated data</p>
+                        <h3 id="roi-title">Would this campaign pay off?</h3>
+                        <p>Try a higher click cost or a lower margin. Watch how much of each sale is left after advertising.</p>
+                        <div class="roi-fields">
+                            <label>Ad spend (€)<input type="number" id="spend" min="50" max="5000" step="any" inputmode="decimal" value="500" required></label>
+                            <label>Cost per click (€)<input type="number" id="cpc" min="0.05" max="5" step="any" inputmode="decimal" value="0.5" required></label>
+                            <label>Click to order (%)<input type="number" id="conversion" min="0" max="30" step="any" inputmode="decimal" value="5" required></label>
+                            <label>Average order (€)<input type="number" id="basket" min="5" max="500" step="any" inputmode="decimal" value="50" required></label>
+                            <label>Margin before ads (%)<input type="number" id="margin" min="0" max="100" step="any" inputmode="decimal" value="30" required></label>
+                            <button type="reset" class="study-link">Reset example</button>
+                        </div>
+                        <p id="roi-error" role="alert"></p>
+                        <div id="roi-summary" aria-live="polite" aria-atomic="true">
+                            <div class="roi-head"><strong id="net"></strong><span>Contribution after ads</span></div>
+                            <dl class="roi-numbers">
+                                <div><dt>Ad sales</dt><dd id="sales"></dd></div>
+                                <div><dt>ROAS</dt><dd id="roas"></dd></div>
+                                <div><dt>Ad ROI</dt><dd id="roi"></dd></div>
+                                <div><dt>ACoS</dt><dd id="acos"></dd></div>
+                                <div><dt>Break-even ACoS</dt><dd id="limit"></dd></div>
+                                <div><dt>Break-even CPC</dt><dd id="ceiling"></dd></div>
+                            </dl>
+                            <p id="verdict"></p>
+                        </div>
+                        <details class="roi-notes">
+                            <summary>How the estimates work</summary>
+                            <p>Spend divided by cost per click gives expected clicks. Multiply clicks by the conversion rate and average order value to estimate ad sales.</p>
+                            <p>Use the margin left after product costs, fees and fulfillment, before ads. Contribution equals sales times that margin, less ad spend. Ad ROI divides contribution by spend. Fixed costs are excluded.</p>
+                            <p>ROAS divides sales by spend. ACoS divides spend by sales. The model assumes all attributed orders are incremental and rates stay constant. These figures are illustrative and independent of the portfolio results.</p>
+                        </details>
+                    </form>
                 </div>
             </article>
 
@@ -557,6 +591,42 @@
     </script>
 
     <script>
+        const retail = document.getElementById('retail');
+        const money = new Intl.NumberFormat('en-IE', {style:'currency', currency:'EUR'});
+        const writeMetric = (id, value) => { document.getElementById(id).textContent = value; };
+        function calculateAds() {
+            const fields = Array.from(retail.querySelectorAll('input'));
+            const bad = fields.find(input => !input.validity.valid);
+            document.getElementById('roi-summary').hidden = !!bad;
+            writeMetric('roi-error', bad ? bad.parentElement.firstChild.textContent + ' must be between ' + bad.min + ' and ' + bad.max + '.' : '');
+            if (bad) return;
+            const [spend,cpc,conversion,basket,margin] = fields.map(field => field.valueAsNumber);
+            const clicks = spend / cpc;
+            const orders = clicks * conversion / 100;
+            const sales = orders * basket;
+            const net = sales * margin / 100 - spend;
+            const ceiling = conversion * basket * margin / 10000;
+            const percent = value => Number(value.toFixed(2)) + '%';
+            const rounded = value => Number(value.toFixed(1));
+            writeMetric('net', money.format(Math.abs(net) < 0.005 ? 0 : net));
+            writeMetric('sales', money.format(sales));
+            writeMetric('roas', (sales / spend).toFixed(2) + '×');
+            writeMetric('roi', percent(net / spend * 100));
+            writeMetric('acos', sales ? percent(spend / sales * 100) : 'N/A');
+            writeMetric('limit', percent(margin));
+            writeMetric('ceiling', money.format(ceiling));
+            const result = Math.abs(net) < 0.005 ? 'Break-even' : net > 0 ? 'Positive contribution' : 'Loss';
+            retail.dataset.loss = String(net < -0.005);
+            writeMetric('verdict', result + ' at ' + rounded(clicks) + ' expected clicks and ' + rounded(orders) + ' orders. ' +
+                (!sales ? 'With no sales, ACoS is undefined.' : !margin ? 'At zero margin, sales cannot cover ad spend.' :
+                net < -0.005 ? 'At this conversion rate, click costs exceed the contribution per click.' :
+                'Each order contributes ' + money.format(net / orders) + ' after ads.'));
+        }
+        retail.addEventListener('input', calculateAds);
+        retail.addEventListener('reset', () => requestAnimationFrame(calculateAds));
+        retail.addEventListener('submit', event => event.preventDefault());
+        calculateAds();
+
         const funnel = document.getElementById('funnel');
         function projectMeetings() {
             const reply = Number(document.getElementById('replies').value);

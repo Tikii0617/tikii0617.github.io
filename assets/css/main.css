@@ -1357,3 +1357,21 @@ html { overflow-x: clip; }
   .case .case__text mark { white-space:normal }
   .case__text,.detail__summary { overflow-wrap:anywhere }
 }
+/* Retail media calculator */
+.results-label {margin:2.3rem 0 .8rem}
+#manomano .case__visual {position:static;min-width:0}
+#retail {scroll-margin-top:calc(var(--header-height) + 1rem)}
+.roi-fields,.roi-numbers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.3rem 0;align-items:end}
+.roi-fields label,.roi-numbers dt {margin:0;font-size:.85rem;color:var(--text-light);line-height:1.4}
+.roi-fields input {display:block;width:100%;padding:.55rem;margin-top:.35rem;background:var(--bg);color:var(--text);border:1px solid var(--text-light);font:400 1rem var(--mono-font);border-radius:4px}
+.roi-fields button {background:transparent;border:0;font-size:.89rem;cursor:pointer}
+.roi-head {padding:1rem 1.2rem;background:var(--ink);color:var(--ink-text);font-size:.9rem;border-radius:4px}
+.roi-head strong {display:block;font:500 clamp(1.8rem,3vw,2.5rem)/1.2 var(--display-font);color:var(--on-ink);overflow-wrap:anywhere}
+.roi[data-loss="true"] .roi-head {background:#672f21}
+.roi[data-loss="true"] strong {color:#ffdfc6}
+.roi-numbers dd {font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere}
+#roi-error {color:#8a301b}
+.roi-notes {margin-top:1rem;font-size:.9rem}
+.roi-notes summary {color:var(--accent-deep);cursor:pointer;font-weight:600}
+.roi-notes p {margin-top:.75rem}
+@media(max-width:400px){.roi-fields,.roi-numbers{gap:.75rem}.roi-numbers {grid-template-columns:1fr}.roi-numbers div{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}}
